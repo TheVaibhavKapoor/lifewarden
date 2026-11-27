@@ -4,10 +4,11 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "lifewarden"
-version = "0.1.0"
+version = "0.2.0"
 description = "The agent that watches your tasks and habits."
 readme = "README.md"
 requires-python = ">=3.10"
+keywords = ["lifewarden", "agent", "mcp", "cli", "local-first"]
 license = { text = "MIT" }
 authors = [{ name = "Vaibhav Kapoor" }]
 
@@ -16,3 +17,8 @@ lifewarden = "lifewarden.cli:main"
 
 [tool.setuptools]
 packages = ["lifewarden"]
+
+[project.urls]
+Homepage = "https://thevaibhavkapoor.github.io/lifewarden/"
+Repository = "https://github.com/TheVaibhavKapoor/lifewarden"
+Issues = "https://github.com/TheVaibhavKapoor/lifewarden/issues"
