@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Concept page published at `/concept/`, linked from the playground
+
 ## 0.2.0
 
 - Browser playground

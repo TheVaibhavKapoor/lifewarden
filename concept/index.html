@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lifewarden — nothing should quietly expire</title>
+<meta name="description" content="Lifewarden watches renewals, appointments, documents and bills, then tells you once — early enough to do something about it.">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header" id="site-header">
+  <div class="wrap header__inner">
+    <a class="wordmark" href="#top" aria-label="Lifewarden, home">
+      <svg class="wordmark__mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <circle cx="12" cy="12" r="9.4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M12 6.9c2.6 2 3.2 8 0 10.2-3.2-2.2-2.6-8.2 0-10.2Z" fill="currentColor"/>
+      </svg>
+      <span>Lifewarden</span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="Primary">
+      <a href="#playground">Playground</a>
+      <a href="#documents">Documents</a>
+      <a href="#use-cases">Use cases</a>
+      <a class="btn btn--small btn--primary nav__cta" href="#playground">Try a safeguard</a>
+    </nav>
+
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+      <span class="menu-toggle__bar" aria-hidden="true"></span>
+      <span class="menu-toggle__bar" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero__inner">
+      <p class="eyebrow">Always on, never noisy</p>
+      <h1 class="hero__title">
+        Nothing in your life<br class="hero__br"> should quietly <span class="underline">expire</span>.
+      </h1>
+      <p class="hero__body">Lifewarden watches renewals, appointments, documents and bills, then tells you once — early enough to actually do something about it.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#playground">Try a safeguard in the playground</a>
+        <a class="btn btn--ghost" href="#use-cases">Four situations it is built for</a>
+      </div>
+
+      <figure class="quiet-card">
+        <div class="quiet-card__meta">
+          <span class="pill pill--accent">One notice</span>
+          <span>Passport · renews 14 Mar 2027</span>
+        </div>
+        <blockquote class="quiet-card__quote">Your passport renewal window is open. Renewals are slow in spring — this is the week to post it.</blockquote>
+        <figcaption class="quiet-card__foot">The only message Lifewarden sends for the next 60 days.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="playground" aria-labelledby="playground-title">
+    <div class="wrap split">
+      <div class="split__copy">
+        <p class="eyebrow">The playground</p>
+        <h2 id="playground-title">Paste a date. Watch the reminders line up.</h2>
+        <p class="lede">One date and one lead time is all a safeguard needs. Nothing here is saved, and nothing here is a demo of someone else's life — it runs on what you type.</p>
+        <ul class="checks">
+          <li>Three reminders: the notice, the week to act, the deadline.</li>
+          <li>Lead time you choose — 30, 60 or 90 days out.</li>
+          <li>No account, no email, no streak to keep.</li>
+        </ul>
+      </div>
+
+      <div class="split__tool">
+        <form class="tool" id="safeguard-form" novalidate>
+          <div class="field">
+            <label for="kind">What needs watching?</label>
+            <select id="kind" name="kind">
+              <option value="passport">Passport</option>
+              <option value="lease">Lease</option>
+              <option value="prescription">Prescription refill</option>
+              <option value="insurance">Insurance</option>
+              <option value="bill">Bill</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="due">When is it due?</label>
+            <input type="date" id="due" name="due" autocomplete="off">
+            <p class="field__hint">Any date in the future. We only do the counting.</p>
+          </div>
+
+          <div class="field">
+            <label for="lead">How much notice?</label>
+            <select id="lead" name="lead">
+              <option value="30">30 days before</option>
+              <option value="60" selected>60 days before</option>
+              <option value="90">90 days before</option>
+            </select>
+          </div>
+
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+
+          <button class="btn btn--primary btn--block" type="submit" id="build-btn">Build my timeline</button>
+
+          <div class="chips" role="group" aria-label="Example safeguards">
+            <span class="chips__label">Try one:</span>
+            <button type="button" class="chip" data-kind="passport" data-days="56" data-lead="90">Passport in 8 weeks</button>
+            <button type="button" class="chip" data-kind="lease" data-days="150" data-lead="60">Lease ends in 5 months</button>
+            <button type="button" class="chip" data-kind="prescription" data-days="45" data-lead="30">Refill in 6 weeks</button>
+          </div>
+        </form>
+
+        <div class="timeline" id="timeline" aria-live="polite" aria-busy="false">
+          <div class="timeline__empty" id="timeline-empty">
+            <p class="timeline__empty-title">The timeline appears here.</p>
+            <p class="timeline__empty-body">Pick a safeguard above, or tap an example to see how one date becomes three moments you can act on.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="documents" aria-labelledby="documents-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">One card per document</p>
+          <h2 id="documents-title">Passport, lease, prescription, insurance.</h2>
+        </div>
+        <p class="section-head__note">Each card carries its date, its lead time and the days you have left. <span class="note-flag">Sample data</span></p>
+      </div>
+
+      <div class="docs" id="docs-grid" aria-busy="true">
+        <article class="doc doc--skeleton" aria-hidden="true">
+          <span class="sk sk--line"></span><span class="sk sk--title"></span><span class="sk sk--bar"></span>
+        </article>
+        <article class="doc doc--skeleton" aria-hidden="true">
+          <span class="sk sk--line"></span><span class="sk sk--title"></span><span class="sk sk--bar"></span>
+        </article>
+        <article class="doc doc--skeleton" aria-hidden="true">
+          <span class="sk sk--line"></span><span class="sk sk--title"></span><span class="sk sk--bar"></span>
+        </article>
+        <article class="doc doc--skeleton" aria-hidden="true">
+          <span class="sk sk--line"></span><span class="sk sk--title"></span><span class="sk sk--bar"></span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band" id="use-cases" aria-labelledby="use-title">
+    <div class="wrap">
+      <div class="band__head">
+        <div>
+          <p class="eyebrow">Four situations</p>
+          <h2 id="use-title">The same worry, worn differently.</h2>
+        </div>
+        <p class="band__note">Short, illustrative stories. The dates in each one are the kind Lifewarden would track — not real people.</p>
+      </div>
+
+      <div class="tabs">
+        <div class="tablist" role="tablist" aria-label="Situations">
+          <button role="tab" id="tab-parent" aria-controls="panel-parent" aria-selected="true" tabindex="0" class="tab">New parent</button>
+          <button role="tab" id="tab-freelancer" aria-controls="panel-freelancer" aria-selected="false" tabindex="-1" class="tab">Freelancer</button>
+          <button role="tab" id="tab-caregiver" aria-controls="panel-caregiver" aria-selected="false" tabindex="-1" class="tab">Caregiver</button>
+          <button role="tab" id="tab-renter" aria-controls="panel-renter" aria-selected="false" tabindex="-1" class="tab">Renter</button>
+        </div>
+
+        <div role="tabpanel" id="panel-parent" aria-labelledby="tab-parent" class="panel" tabindex="0">
+          <p class="panel__scene">Between feeds and appointments, the passport for a first trip slips by two weeks — not because anyone forgot, but because nobody had a free hand.</p>
+          <ul class="panel__list">
+            <li><span class="panel__label">Watches</span>Baby's passport application, vaccination appointments, health cover enrolment.</li>
+            <li><span class="panel__label">Tells you</span>Nine weeks before the trip: the passport appointment needs booking now.</li>
+          </ul>
+          <p class="panel__aside">Safeguard · Passport · renews 14 Mar 2027 · notice at 9 weeks</p>
+        </div>
+
+        <div role="tabpanel" id="panel-freelancer" aria-labelledby="tab-freelancer" class="panel" tabindex="0" hidden>
+          <p class="panel__scene">A quarterly tax date, a hosting renewal and a professional licence, each arriving in a different month and each costing real money when it lands late.</p>
+          <ul class="panel__list">
+            <li><span class="panel__label">Watches</span>Tax deadlines, licence renewal, the subscriptions that quietly rebill.</li>
+            <li><span class="panel__label">Tells you</span>Three weeks before the tax date, with the amount owed already worked out.</li>
+          </ul>
+          <p class="panel__aside">Safeguard · Tax quarter · 31 Jan 2027 · notice at 3 weeks</p>
+        </div>
+
+        <div role="tabpanel" id="panel-caregiver" aria-labelledby="tab-caregiver" class="panel" tabindex="0" hidden>
+          <p class="panel__scene">Two households, one set of prescriptions. The refill date is the date that matters most and the easiest one to lose between visits.</p>
+          <ul class="panel__list">
+            <li><span class="panel__label">Watches</span>Prescription refills, specialist appointments, the parent's insurance renewal.</li>
+            <li><span class="panel__label">Tells you</span>Ten days before the last strip runs out, so a pharmacy trip fits the week.</li>
+          </ul>
+          <p class="panel__aside">Safeguard · Prescription · refill 10 Dec 2026 · notice at 10 days</p>
+        </div>
+
+        <div role="tabpanel" id="panel-renter" aria-labelledby="tab-renter" class="panel" tabindex="0" hidden>
+          <p class="panel__scene">A lease ends on a date the letting agent mentions once, and the deposit protection deadline is mentioned by nobody at all.</p>
+          <ul class="panel__list">
+            <li><span class="panel__label">Watches</span>Lease end and notice window, deposit protection deadline, contents insurance.</li>
+            <li><span class="panel__label">Tells you</span>Two months before the lease ends: decide to renew or give notice in writing.</li>
+          </ul>
+          <p class="panel__aside">Safeguard · Lease · ends 30 Apr 2027 · notice window opens 28 Feb</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="statement" aria-label="How it behaves">
+    <div class="wrap statement__inner">
+      <p class="statement__line">Tells you once. Early enough to act.</p>
+      <p class="statement__body">No daily digest, no streak counter, no red badge. Each safeguard sends three moments: the notice, the week to act, and the deadline itself.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer__inner">
+    <div>
+      <p class="footer__mark">Lifewarden</p>
+      <p class="footer__line">A quieter way to keep the dates that matter.</p>
+    </div>
+    <nav class="footer__nav" aria-label="Footer">
+      <a href="#playground">Playground</a>
+      <a href="#documents">Documents</a>
+      <a href="#use-cases">Use cases</a>
+      <a href="../">Agent playground</a>
+    </nav>
+  </div>
+  <div class="wrap footer__fine">
+    <p>A concept page for Lifewarden. Document cards use sample data.</p>
+  </div>
+</footer>
+
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>
