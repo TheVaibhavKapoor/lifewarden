@@ -3,11 +3,13 @@
 ![lifewarden](assets/banner.svg)
 
 [![CI](https://github.com/TheVaibhavKapoor/lifewarden/actions/workflows/ci.yml/badge.svg)](https://github.com/TheVaibhavKapoor/lifewarden/actions/workflows/ci.yml)
-[![Playground](https://img.shields.io/badge/playground-try_it_free-brightgreen)](https://thevaibhavkapoor.github.io/lifewarden/)
+[![Playground](https://img.shields.io/badge/playground-try_it_free-brightgreen)](https://thevaibhavkapoor.github.io/lifewarden/playground/)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
 
-### [**Try it in your browser, free, no sign-up →**](https://thevaibhavkapoor.github.io/lifewarden/)
+### [**Try it in your browser, free, no sign-up →**](https://thevaibhavkapoor.github.io/lifewarden/playground/)
+
+[Read the concept page →](https://thevaibhavkapoor.github.io/lifewarden/)
 
 </div>
 
@@ -28,7 +30,7 @@ The checks are fixed rules, not an AI model, so the same data gives the same ans
 
 | Way | How |
 |---|---|
-| Browser | [Open the playground](https://thevaibhavkapoor.github.io/lifewarden/) |
+| Browser | [Open the playground](https://thevaibhavkapoor.github.io/lifewarden/playground/) |
 | Command line | Install below |
 | AI assistant | [Connect the MCP server](docs/mcp.md) |
 

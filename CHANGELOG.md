@@ -2,7 +2,8 @@
 
 ## Unreleased
 
-- Concept page published at `/concept/`, linked from the playground
+- The concept page is now the site root at `/lifewarden/`; the playground moved to `/playground/`
+- `/concept/` redirects to the root
 
 ## 0.2.0
 

@@ -76,7 +76,7 @@ async function start() {
     python = await loadPyodide();
     python.FS.mkdirTree("/app/" + NAME);
     for (const module of MODULES) {
-      const response = await fetch(`py/${NAME}/${module}.py`);
+      const response = await fetch(`../py/${NAME}/${module}.py`);
       if (!response.ok) throw new Error(`could not load ${module}.py`);
       python.FS.writeFile(`/app/${NAME}/${module}.py`, await response.text());
     }

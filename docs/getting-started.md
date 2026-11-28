@@ -19,4 +19,4 @@ lifewarden run
 
 If the `lifewarden` command is not found, use `python -m lifewarden` instead.
 
-No install? [Use the playground](https://thevaibhavkapoor.github.io/lifewarden/).
+No install? [Use the playground](https://thevaibhavkapoor.github.io/lifewarden/playground/).
