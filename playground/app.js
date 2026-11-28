@@ -37,9 +37,11 @@ function status(text, bad) {
 
 function fillInputs() {
   $("inputs").replaceChildren();
-  for (const [file, text] of Object.entries(samples)) {
+  for (const [index, [file, text]] of Object.entries(samples).entries()) {
+    const id = `table-${index}`;
     const label = document.createElement("label");
     label.textContent = file;
+    label.htmlFor = id;
     const picker = document.createElement("input");
     picker.type = "file";
     picker.accept = ".csv,text/csv";

@@ -4,6 +4,7 @@
 
 - The concept page is now the site root at `/lifewarden/`; the playground moved to `/playground/`
 - `/concept/` redirects to the root
+- The playground wears the concept page's design, labels its CSV editors for screen readers, and drops the links to the sibling demo sites
 
 ## 0.2.0
 
